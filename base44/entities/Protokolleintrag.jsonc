@@ -1,0 +1,35 @@
+{
+  "name": "Protokolleintrag",
+  "type": "object",
+  "properties": {
+    "einsatz_id": {
+      "type": "string",
+      "description": "Zugeh\u00f6riger Einsatz"
+    },
+    "zeitstempel": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "nachricht": {
+      "type": "string"
+    },
+    "kategorie": {
+      "type": "string",
+      "enum": [
+        "lage",
+        "massnahme",
+        "meldung",
+        "anweisung",
+        "sonstiges"
+      ],
+      "default": "meldung"
+    },
+    "verfasser": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "einsatz_id",
+    "nachricht"
+  ]
+}

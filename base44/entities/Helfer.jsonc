@@ -1,0 +1,47 @@
+{
+  "name": "Helfer",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Vollst\u00e4ndiger Name"
+    },
+    "funktion": {
+      "type": "string",
+      "enum": [
+        "sanitaeter",
+        "rettungssanitaeter",
+        "rettungsassistent",
+        "notfallsanitaeter",
+        "einsatzleiter",
+        "fahrer",
+        "helfer"
+      ],
+      "description": "Funktion/Qualifikation"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "verfuegbar",
+        "im_einsatz",
+        "nicht_verfuegbar",
+        "bereitschaft"
+      ],
+      "default": "verfuegbar"
+    },
+    "telefon": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "ortsverein": {
+      "type": "string",
+      "description": "Zugeh\u00f6riger Ortsverein"
+    }
+  },
+  "required": [
+    "name",
+    "funktion"
+  ]
+}

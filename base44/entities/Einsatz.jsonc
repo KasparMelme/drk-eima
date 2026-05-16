@@ -1,0 +1,84 @@
+{
+  "name": "Einsatz",
+  "type": "object",
+  "properties": {
+    "titel": {
+      "type": "string",
+      "description": "Titel des Einsatzes"
+    },
+    "typ": {
+      "type": "string",
+      "enum": [
+        "sanitaetsdienst",
+        "katastrophenschutz",
+        "rettungsdienst",
+        "betreuung",
+        "sucheinsatz",
+        "sonstiges"
+      ],
+      "description": "Art des Einsatzes"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "geplant",
+        "aktiv",
+        "abgeschlossen",
+        "abgebrochen"
+      ],
+      "default": "geplant",
+      "description": "Aktueller Status"
+    },
+    "prioritaet": {
+      "type": "string",
+      "enum": [
+        "niedrig",
+        "mittel",
+        "hoch",
+        "kritisch"
+      ],
+      "default": "mittel"
+    },
+    "ort": {
+      "type": "string",
+      "description": "Einsatzort"
+    },
+    "beschreibung": {
+      "type": "string",
+      "description": "Beschreibung des Einsatzes"
+    },
+    "beginn": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Einsatzbeginn"
+    },
+    "ende": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Einsatzende"
+    },
+    "einsatzleiter": {
+      "type": "string",
+      "description": "Name des Einsatzleiters"
+    },
+    "zugewiesene_helfer": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "IDs der zugewiesenen Helfer"
+    },
+    "zugewiesene_fahrzeuge": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "IDs der zugewiesenen Fahrzeuge"
+    }
+  },
+  "required": [
+    "titel",
+    "typ",
+    "status"
+  ]
+}

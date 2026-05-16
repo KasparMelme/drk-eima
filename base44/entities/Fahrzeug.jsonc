@@ -1,0 +1,45 @@
+{
+  "name": "Fahrzeug",
+  "type": "object",
+  "properties": {
+    "kennzeichen": {
+      "type": "string",
+      "description": "Fahrzeugkennzeichen"
+    },
+    "typ": {
+      "type": "string",
+      "enum": [
+        "ktw",
+        "rtw",
+        "nef",
+        "gwsan",
+        "mzf",
+        "kdow",
+        "anh\u00e4nger",
+        "sonstiges"
+      ],
+      "description": "Fahrzeugtyp"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "einsatzbereit",
+        "im_einsatz",
+        "in_wartung",
+        "ausser_dienst"
+      ],
+      "default": "einsatzbereit"
+    },
+    "standort": {
+      "type": "string"
+    },
+    "funkrufname": {
+      "type": "string",
+      "description": "Funkrufname"
+    }
+  },
+  "required": [
+    "kennzeichen",
+    "typ"
+  ]
+}

@@ -5,7 +5,12 @@ import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
-// Add page imports here
+import AppLayout from './components/layout/AppLayout';
+import Dashboard from './pages/Dashboard';
+import Einsaetze from './pages/Einsaetze';
+import EinsatzDetail from './pages/EinsatzDetail';
+import Personal from './pages/Personal';
+import Fahrzeuge from './pages/Fahrzeuge';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -33,7 +38,13 @@ const AuthenticatedApp = () => {
   // Render the main app
   return (
     <Routes>
-      {/* Add your page Route elements here */}
+      <Route element={<AppLayout />}>
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/einsaetze" element={<Einsaetze />} />
+        <Route path="/einsaetze/:id" element={<EinsatzDetail />} />
+        <Route path="/personal" element={<Personal />} />
+        <Route path="/fahrzeuge" element={<Fahrzeuge />} />
+      </Route>
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
